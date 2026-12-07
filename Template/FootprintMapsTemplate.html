@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Oz Wanderer Greenland Footprints</title> <!-- #00 Browser tab title -->
+    <meta name="template" content="1205.1109">  <!-- template for all footprint pages-->
+    <meta name="version" content="A20261205.2127">
+
+    <!-- Page description for search engines -->
+    <meta name="description" content="Oz Wanderer, a globe-trotting adventurer since retirement in 2001, shares 
+    stories from his travels across the Arctic, Antarctic, and over 80 countries. Through photos, videos, 
+    and GPS logs, he documents his journeys by 4x4, camper, ship, foot, and air.">
+
+    <!-- Google tag (gtag.js) provides Google traffic analysis-->
+    <script src="/ext/gtag.js"></script> 
+
+    <!-- ================================================= -->
+    <!-- SOCIAL MEDIA SCRAPER & THUMBNAIL META TAGS        -->
+    <!-- ================================================= -->
+    <meta property="og:title" content="Oz Wanderer Greenland Footprints">  <!-- #01 thumbnail title text same as #00-->
+    <meta property="og:description" content="9 days in Greenland as part of our Arctic Expedition starting from Svalbard two weeks before."> <!-- #02 - thumbnail description -->
+    <meta property="og:image" content="./Footprint Greenland 2018.svg"> <!-- #03 Thumbnail image -->
+    <meta property="og:url" content="https://oz-wanderer.com/Polars/Greenland.html">  <!-- #4 URL for this page -->
+    <meta property="og:type" content="website">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Arctic Adventure">  <!-- #05 thumbnail titlt, same as #01 -->
+    <meta name="twitter:description" content="My first experience of Greenland - a 9 day adventure. "> <!-- #06 blog summary -->
+    <meta name="twitter:image" content="https://oz-wanderer.com/Polars/Footprint Greenland 2018.svg"> <!-- #07 Thumbnail image, same as #03-->
+    <!-- ================================================= -->
+
+<link rel="stylesheet" href="/ext/footprint.css">
+<style>
+   /* local styles */
+</style>
+
+</head>
+
+<body>
+    <!-- Left Panel -->
+
+    <div class="sidepanes" id="Left-Pane"
+        style="position: absolute; top: 0px; left: 0px; background-color: rgb(109, 255, 80); width:14%; height: 100%;">
+        
+        <div class="PrimeLink">
+            <button onClick='loadNewPage("/World.html")'>WORLD</button>
+        </div>
+
+        <!-- Text Blocks with Link Lists ( left pane )-->
+        <div class="PrimeLink-container">
+            <div class="PrimeLink"><a href="./Polars.html">Polar HOME</a></div>
+            <ul class="link-list">
+                <li class="link-item"><a href="./Antarctica.html">Antarctica</a></li>
+                <li class="link-item"><a href="./Arctic.html">Arctic</a></li>                
+                <li class="link-item"><a href="./Greenland.html">Greenland</a></li>
+            </ul>
+        </div>
+        <p style="font-size: 0.6rem;"><br><br><br><br> Version: <span id="version" ></span> </p>
+        <p style="font-size: 0.8rem;">&copy; 2026 Oz-Wanderer.com All rights reserved.</p>
+
+    </div>
+    
+    <!-- RIGHT panel -->
+
+    <div id="Right-Pane"></div>
+
+
+    <div class="bigmapContainer" id="Middle" style="background: lightblue " >
+
+        <!-- Load the big map into the central work area -->
+        <Object id="BigMap" data="./Footprint Greenland 2018.svg" type="image/svg+xml" title="Click an expedition to view"> </object>
+
+            <!-- Map Popup link list -->
+             <!-- Youtube and Google photo doesn't allow their links to be opeened in Object Frame-->
+
+            <div id="AtSeaFromSvalbard" class="maplink-box">
+                <p>At Sea From Svalbard</p>
+                <a href="https://www.youtube.com/watch?v=v9uNfXXSS5w">Video</a>
+                <a href="https://photos.app.goo.gl/o3NVnkFMDuQP2Wj2A">Album</a>
+                <a href="#" onclick="loadInBigMap('https://ozwanderer-arctic.blogspot.com/2025/04/at-sea-to-greenland.html')">Blog</a>
+            </div>
+        
+            <div id="GRNday1" class="maplink-box">
+                <p>Greenland Day 1</p>
+                <a href="https://www.youtube.com/watch?v=ADwRI5FMn_Q">Video</a>
+                <a href="https://photos.app.goo.gl/qPkWxPcBtucFKT6i6">Album</a>
+                <a href="#" onclick="loadInBigMap('https://ozwanderer-arctic.blogspot.com/2025/04/first-landing-myggebugta-kapp-humboldt.html')">Blog</a>
+            </div>
+                   
+            <div id="GRNday2" class="maplink-box">
+                <p>Greenland Day 2</p>
+                <a href="https://www.youtube.com/watch?v=duFFu9M_dfg">Video</a>
+                <a href="https://photos.app.goo.gl/3HRbP1f6my6BjJ39A">Album</a>
+                <a href="#" onclick="loadInBigMap('https://ozwanderer-arctic.blogspot.com/2025/04/greenland-day-2-blomsterbugten.html')">Blog</a>
+            </div>
+    
+            <div id="GRNday3" class="maplink-box">
+                <p>Greenland Day 3</p>
+            <a href="https://www.youtube.com/watch?v=fIDmViC12G4">Video</a>
+            <a href="https://photos.app.goo.gl/R8zxXVWy1hhwweMU7">Album</a>
+            <a href="#" onclick="loadInBigMap('https://ozwanderer-arctic.blogspot.com/2025/04/greenland-day-3-alpefjord-gateau-point.html')">Blog</a>
+             </div>
+            <div id="GRNday4" class="maplink-box">                
+                <p>Greenland Day 4</p>
+                <a href="https://www.youtube.com/watch?v=5U3UZPLTuVE">Video</a>
+                <a href="https://photos.app.goo.gl/5jVLHgC9EMCqWS5n7">Album</a>
+                <a href="#" onclick="loadInBigMap('https://ozwanderer-arctic.blogspot.com/2025/04/greenland-4-giant-icebergs-and-first.html')">Blog</a>
+            </div> 
+            <div id="GRNday5" class="maplink-box">                
+                <p>Greenland Day 5</p>
+                <a href="https://www.youtube.com/watch?v=tJGFOmQupic">Video</a>
+                <a href="https://photos.app.goo.gl/ZsNcPgGiXDrNx8uo6">Album</a>
+                <a href="#" onclick="loadInBigMap('https://ozwanderer-arctic.blogspot.com/2025/04/greenland-day-5-red-o-gigantic-ice.html')">Blog</a>
+            </div>
+            <div id="GRNday6" class="maplink-box">                
+                <p>Greenland Day 6</p>
+                <a href="https://www.youtube.com/watch?v=PR80HnvQwUo">Video</a>
+                <a href="https://photos.app.goo.gl/uCC18Mfbgch8sjbb9">Album</a>
+                <a href="#" onclick="loadInBigMap('https://ozwanderer-arctic.blogspot.com/2025/04/greenland-day-6-kingdom-of-ice-and-drama.html')">Blog</a>
+            </div>
+            <div id="GRNday7" class="maplink-box">                
+                <p>Greenland Day 7</p>
+                <a href="https://www.youtube.com/watch?v=jV4YYVpgl7o">Video</a>
+                <a href="https://photos.app.goo.gl/815ZRfVNCcnofEDEA">Album</a>
+                <a href="#" onclick="loadInBigMap('https://ozwanderer-arctic.blogspot.com/2025/05/greenland-7-hunting-for-polar-bears-and.html')">Blog</a>
+            </div>
+            <div id="AtSeaToIceland" class="maplink-box">                
+                <p>At Sea To Iceland</p>
+                <a href="https://www.youtube.com/watch?v=jV4YYVpgl7o">Video</a>
+                <a href="https://photos.app.goo.gl/815ZRfVNCcnofEDEA">Album</a>
+                <a href="#" onclick="loadInBigMap('https://ozwanderer-arctic.blogspot.com/2025/05/greenland-7-hunting-for-polar-bears-and.html')">Blog</a>
+            </div>
+    </div>
+
+    <div class="portrait-message">
+        <p style="text-align: center;"> Your screen is too narrow for the best viewing experience. </p>
+        <p style="text-align: center;"> Please rotate your device or use a larger screen.</p>
+    </div>
+      
+<script src="/ext/footprint.js"></script>
+    
+
+</body>
+
+</html>

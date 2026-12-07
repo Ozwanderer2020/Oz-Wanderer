@@ -1,0 +1,123 @@
+ /* global styles for non-inheritable settings */
+*,  
+*::before,
+*::after { box-sizing: border-box;  /* use this box model, so padding is included in total size */
+            margin: 0;
+    }
+    body {
+        margin: 0; /* Remove default browser margin */
+        padding: 0;
+        text-align: center;
+        font-size: 1rem;
+    }
+    .sidepanes {
+        max-width: 14%;
+        padding: 1%;
+        overflow: auto;
+    }
+    .bigmapContainer{
+        overflow: hidden;
+        position: absolute;
+        top: 0;
+        left: 14%;
+        width: 72%;
+        height: 100%;
+        margin: 0 auto; /* Center the container */
+        text-align: center;
+        /* border: 10px solid blue;  used for debugging */
+    }
+
+    #BigMap {  /*# is used for id, "." is for classes*/
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%; /* Fill the container's width */
+        height: 100%; /* Maintain aspect ratio */
+        object-fit: contain; /* Fit within the object frame */
+        overflow: hidden; /* Prevent content overflow */
+    }
+
+    .portrait-message {
+        display: none;
+        position: absolute; /* Allow positioning within the container */
+        text-align: center;
+        padding: 10px;
+        top: 80%; /* Center vertically */
+        left: 50%; /* Center horizontally */
+        transform: translate(-50%, -50%); /* Adjust for actual center alignment */
+        background-color: #f8d7da; /* Background for message box */
+        color: #721c24; /* Text color */
+        border: 1px solid #f5c6cb; /* Border styling */
+        border-radius: 5px; /* Rounded corners (optional) */
+        width: 80%; /* Adjust width as needed */
+        z-index: 9999; /* Ensure it is above other elements */
+    }
+   @media (max-width: 768px) and (orientation: portrait) {
+            .portrait-message {
+                display: block; /* Show the message if in portrait mode */
+            }
+   }
+   /* Container for each text block and link list */
+   .PrimeLink-container {
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Text Block Style */
+        .PrimeLink {
+            background-color: #ddd;
+            padding: 1%;
+            margin-bottom: 2%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Hidden List Style */
+        .link-list {
+            display: none;
+            margin-top: 1%;
+            padding: 0;
+            list-style-type: none;  /* no bullets */
+        }
+
+        /* Link Item Style */
+        .link-item {
+            padding: 1% 0;
+        }
+
+        .link-item a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        .link-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Show the list when hovering over the container (text block + list) */
+        .PrimeLink-container:hover .link-list {
+            display: block;
+        }
+        /* popup links on maps */
+        .maplink-box {
+        display: none;
+        position: absolute;
+        z-index: 1000;
+        background: white;
+        border: 1px solid #ccc;
+        padding: 3px;
+        border-radius: 3px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        font-size: 0.9rem;
+        }
+
+        .maplink-box a {
+        display: block;
+        margin: 5px 0;
+        text-decoration: none;
+        color: blue;
+        }
+
+        .maplink-box a:hover {
+        text-decoration: underline;
+        }

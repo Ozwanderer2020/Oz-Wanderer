@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oz Wanderer.com</title> <!-- title on the browser tab -->
+    <meta name="version" content="14.1550">  <!-- Template Version # -->
+
+    <!-- ================================================= -->
+    <!-- SOCIAL MEDIA SCRAPER & THUMBNAIL META TAGS        -->
+    <!-- ================================================= -->
+    <meta property="og:title" content="Oz Wanderer Blog"> <!-- Title on the thumbnail-->
+    <meta property="og:description" content="My Travel Stories.">
+    <meta property="og:image" content="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-053.jpg"> <!-- **#** Thumbnail Image URL **#** -->
+    <meta property="og:url" content="https://www.oz-wanderer.com">
+    <meta property="og:type" content="article">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="My Travel Stories.">
+    <meta name="twitter:description" content="A brief summary or subtitle of your blog post for Twitter feeds.">
+    <meta name="twitter:image" content="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-053.jpg"> <!--**#**  Thumbnail Image URL for twitter **#** -->
+    <!-- ================================================= -->
+
+    <style>
+        /* Base Responsive Styles */
+        * { box-sizing: border-box; }
+        body { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            width: 90vw;       /* Takes up 90% of the screen width dynamically */
+            max-width: 1100px; /* Stops expanding once it hits 1100px */ 
+            margin: 0 auto; 
+            padding: 20px;
+            background-color: #ffffff;
+        }
+        h1, h2, h3 { color: #222; margin-top: 1.5em; }
+        h1, h2 { border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        p { margin-bottom: 1.2em;
+         }
+        a { color: #4A90E2; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        
+        /* Media & Figures */
+        img { max-width: 100%; height: auto; border-radius: 4px; display: block; margin: 0 auto; }
+        figure { margin: 20px 0; text-align: center; }
+        figcaption { font-size: 0.85em; color: #666; margin-top: 8px; font-style: italic; }
+
+        @media screen and (max-width: 600px) {
+        .side-by-side {
+                flex-direction: column;
+            }
+        }
+        
+        /* Layout Utilities */
+        .float-right { float: right; width: 40%; margin: 0 0 15px 20px; }
+        .float-left { float: left; width: 40%; margin: 0 20px 15px 0; }
+        .clear { clear: both; }
+
+        /* Container for the icon navigation */
+        .icon-nav {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          margin: 20px 0;
+        }
+
+        .icon-nav a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background-color: #f4f4f4;
+          color: #333;
+          text-decoration: none;
+          transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        /* Hero section handling the background image and centering */
+        .hero-title {
+            /* Replace with your image URL */
+            background-image: url('https://media.oz-wanderer.com/Zhangye/Rainbow%20Qicai%20Danxia%20Geopark-083.JPG'); /* -- URL for Title Background -- */
+            
+            /* Cover the entire container without distorting proportions */
+            background-size: 100%; 
+            
+            /* Center the image within the element */
+            background-position: center;
+            
+            /* Prevent the image from repeating */
+            background-repeat: no-repeat;
+            
+            /* Full viewport height and width */
+            width: 100%;
+            /* 2. HEIGHT GAP CONTROL: Change from 100vh down to auto plus padding (e.g., min-height: 350px) 
+               This removes the massive empty screen gaps above and below your text. */
+            min-height: 350px; 
+            padding: 40px 20px; 
+
+            /* Use Flexbox to dead-center the content */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            /* Optional: Add a dark overlay gradient so white text stands out clearly */
+            position: relative;
+        }
+
+        /* Optional dark overlay layer */
+        .hero-title::after {      /* an overcast layer ontop of the image block for effect*/
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.3); /* 40% dark tint */
+            z-index: 1;                               /* on top */
+        }
+
+        /* Styling for the centered text container */
+        .hero-content {
+            position: relative;
+            z-index: 2; /* Ensures text sits above the dark overlay */
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .hero-content h1 {
+            color: #ffffff; /* Explicitly forces Big Title to pure white */
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content p {
+            color: YELLOW; /* Explicitly forces P texts  to pure yellow */
+            font-size: 2rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            /* Add this parameter to control the gap */
+            margin: 0px; /* Try changing this from 8px to 0 if you want them tightly packed */
+        }
+
+        /* Justified Gallery Rows */
+        .photo-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            width: 100%;
+            justify-content: flex-start; 
+        }
+
+        .photo-row a {
+            display: block;
+            overflow: hidden;
+            border-radius: 4px;
+            background-color: #eee;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .photo-row img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.2s ease;
+        }
+
+        .photo-row img:hover {
+            transform: scale(1.02);
+        }
+
+
+        /* Justified Gallery Rows */
+        .photo-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            width: 100%;
+            justify-content: flex-start; 
+        }
+
+        .photo-row a {
+            display: block;
+            overflow: hidden;
+            border-radius: 4px;
+            background-color: #eee;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .photo-row img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.2s ease;
+        }
+
+        .photo-row img:hover {
+            transform: scale(1.02);
+        }
+
+        /* --- MODAL POPUP STYLING --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 40px;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 75vw;
+            max-height: 75vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content img, 
+        .modal-content video {
+            max-width: 75vw;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 6px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            display: block;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #fff;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 1001;
+        }
+
+        .modal-close:hover {
+            color: #ccc;
+        }
+
+        #modalCaption {
+            color: #fff;
+            margin-top: 15px;
+            font-style: italic;
+            font-size: 1.5em;  /* font size of caption */
+            text-align: center;
+            display: none;
+            max-width: 75vw;
+        }
+        
+        /* Mobile Breakpoint */
+        @media screen and (max-width: 600px) {
+            .float-left, .float-right { float: none; width: 100%; margin: 0 0 15px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hidden Image Fallback for older scrapers & Pinterest -->
+    <img src="https://media.oz-wanderer.com/Test/s-HuKou Waterfalls-0.jpg" alt="Social Media Thumbnail" style="display: none;" aria-hidden="true"> <!-- **#** Thumbnail Image URL **#** -->
+
+    <article class="blog-container">
+
+    <header class="blog-header">
+        <h1 style="text-align: center;"></h1>
+        <nav class="icon-nav">
+  <!-- Home Icon -->
+  <a href="#" aria-label="Home">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      <polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+  </a>
+
+  <!-- **#** Left Arrow Icon (<) **#** -->
+  <a href="#" aria-label="Previous">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m15 18-6-6 6-6"/>
+    </svg>
+  </a>
+
+  <!-- **#** Right Arrow Icon (>) **#** -->
+  <a href="#" aria-label="Next">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 18 6-6-6-6"/>
+    </svg>
+  </a>
+
+  <!-- **#** Photo Album Icon Button (Placed next to HOME) **#** -->
+  <a href="https://photos.app.goo.gl/Bfvb45mYuTPw1e2r8" target="_blank" aria-label="Photo Album" title="Photo Album">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+      <circle cx="9" cy="9" r="2"/>
+      <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+    </svg> Photo Album
+  </a>
+
+</nav>
+    </header>
+
+<!----  *****************  DO NOT CHANGE ANYTHIN ABOVE FROM HERE ************************ -->
+<!----  *****************  DO NOT CHANGE ANYTHIN ABOVE FROM HERE ************************ -->
+<!---- **** Drop Blog contents BELOW here **** -->
+ <div class="hero-title">
+        <div class="hero-content">
+            <h1>Zhangye Wonderland</h1>
+            <p>Our exploration of the Zhangye Geological Wonderland</p>
+            <p>The Colourful mountains and more ....</p>
+        </div>
+    </div>
+
+<p>Our next hop along the Hexi Corridor was driven by one main goal: to catch a glimpse of some of China's 
+    most legendary landforms. The journey from Jiayuguan to Zhangye was a breeze—a 90-minute high-speed 
+    train ride in a cabin so empty and comfortable it felt like a private charter. Since we only had a 
+    half-day to spare, we immediately cornered a taxi driver at the station and negotiated a 150 km 
+    whistle-stop tour of the local geological wonders.</p>
+
+    <figure style="text-align: center;">
+        <a href="https://media.oz-wanderer.com/Zhangye/Footprint 20260607 to Zhangye-001.jpg">
+            <img src="https://media.oz-wanderer.com/Zhangye/s-Footprint 20260607 to Zhangye-001.jpg" alt="s-Footprint%2020260607%20to%20Zhangye-001.jpg" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        </a>
+        <figcaption style="font-size: 0.85em; color: #666; margin-top: 8px; font-style: italic;">Footprint to Zhangye</figcaption>
+    </figure>
+
+<p>Our destinations for the day were tucked away inside the Qilian Range, well off the busy 
+    trade routes of the Silk Road plains. These spots were never mentioned in ancient travelogues 
+    for one simple reason: ancient travelers were focused on commerce, politics, or religion, and 
+    nobody had the spare energy (or time) for a scenic mountain detour.</p>
+
+<p>After a quick lunch, our driver Mr. Xu whisked us out of town in his electric taxi, humming silently
+     along a highway leading northwest into the mountains. As we drove, the jagged outlines of the 
+     Qilian Range hinted that we weren't going to be disappointed.</p>
+
+     <div class="side-by-side" style="display: flex; gap: 20px; justify-content: center; margin: 20px 0;">
+        <figure style="flex: 1; text-align: center; margin: 0;">
+            <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark-171.JPG">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark-171.jpg" alt="s-Binggou Geopark-171.jpg" style="width: auto; max-width: 100%;height: 250px; border-radius: 4px; border:">
+            </a>
+            <figcaption style="font-size: 0.85em; color: #666; margin-top: 8px; font-style: italic;">On the road to the Rainbow Mountains</figcaption>
+        </figure>
+        <figure style="flex: 1; text-align: center; margin: 0;">
+            <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark-172.JPG">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark-172.jpg" alt="s-Binggou Geopark-172.jpg" style="width: auto; max-width: 100%; height: 250px; border-radius: 4px;">
+            </a>
+            <figcaption style="font-size: 0.85em; color: #666; margin-top: 8px; font-style: italic;">On the way to the Rainbow Mountains</figcaption>
+        </figure>
+    </div>
+
+
+<h2>Binggou Danxia: Palaces of Sandstone</h2>
+
+<p>Our first stop was 60 km out at the Binggou Danxia Geopark. "Danxia" evokes images of rosy red clouds,
+     and Binggou certainly lives up to the name—a landscape of iron-oxide-rich red sandstone sculpted
+      into arid towers, hoodoos, steep bluffs, and palatial escarpments.</p>
+
+      <div style="display: flex; gap: 20px; justify-content: center; margin: 20px 0;">
+        <figure style="flex: 1; text-align: center; margin: 0;">
+            <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark-0.JPG">
+                                                                                                                      
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark-0.jpg" alt="s-Binggou Geopark-0.jpg" style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+            </a>
+            <figcaption style="font-size: 0.85em; color: #666; margin-top: 8px; font-style: italic;"></figcaption>
+        </figure>
+<figure style="flex: 1; text-align: center; margin: 0;">
+            <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark-007.JPG">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark-007.jpg" alt="s-Binggou Geopark-007.jpg" style="width: 100%; height: 250px; object-fit: cover; border-radius: 4px;">
+            </a>
+            <figcaption style="font-size: 0.85em; color: #666; margin-top: 8px; font-style: italic;">Military 6x6</figcaption>
+        </figure>
+    </div>
+
+<p>The internal shuttle bus dropped us at various lookouts and boardwalks. At one point, we even piled into a heavy-duty 
+    6x6 military truck that bounced us along a dry riverbed deep into a canyon framed by towering cliffs and sheer rock 
+    pillars.</p>
+
+    <figure style="text-align: center;">
+        <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark.mp4">
+            <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark.jpg" alt="s-Binggou Geopark.jpg" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        </a>
+        <figcaption style="font-size: 0.85em; color: #666; margin-top: 8px; font-style: italic;"></figcaption>
+    </figure>
+
+<p>Millennia of wind and erosion have carved the sandstone into uncanny shapes, prompting visitors to play Rorschach test with the scenery—hence names like the "Welcoming Camel" and the "Qilian Torch." Naturally, my drone took inspiration from the Monkey King and went gliding above the peaks to capture the scale. See the aerial perspectives here: [   https://photos.app.goo.gl/Bfvb45mYuTPw1e2r8  ].</p>
+<p>Qicai Rainbow Mountains: Nature’s Paint Palette</p>
+
+<div class="image-source" style="display: none;">
+        <figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark-033.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark-033.jpg" alt="s-Binggou Geopark-033.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+<figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark-045.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark-045.jpg" alt="s-Binggou Geopark-045.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+<figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark-048.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark-048.jpg" alt="s-Binggou Geopark-048.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+<figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark-060.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark-060.jpg" alt="s-Binggou Geopark-060.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+<figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark-074.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark-074.jpg" alt="s-Binggou Geopark-074.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+<figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark-106.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark-106.jpg" alt="s-Binggou Geopark-106.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+<figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark-129.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark-129.jpg" alt="s-Binggou Geopark-129.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+<figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Binggou Geopark-149.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Binggou Geopark-149.jpg" alt="s-Binggou Geopark-149.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+
+    </div>
+<div class="justified-gallery"></div>
+
+<h2>The Qicai Rainbow Colours</h2>
+<div style="overflow: hidden; margin: 20px 0;">
+        <figure style="float: right; margin: 0 0 10px 20px; width: 40%; text-align: center;">
+            <a href="https://media.oz-wanderer.com/Zhangye/Rainbow Qicai Danxia Geopark-0.JPG">
+              <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-0.jpg" alt="Shown Name" style="max-width: 100%; height: auto;">
+            </a>
+            <figcaption style="font-size: 0.85em; color: #666; margin-top: 6px;">Rainbow Danxia Mountains</figcaption>
+        </figure>
+        <p style="margin-top: 0;">
+            Doubling back 25 km toward town, we arrived at what is easily one of the most vibrant landscapes I’ve seen in a long time: 
+    the Rainbow Danxia (Qicai Danxia) Mountains.
+        </p>
+        <p>The scale here is massive. A fleet of busy shuttle buses loops continuously through a series of viewing platforms spread 
+    across 15 to 20 km of mountainous terrain. Extensive networks of boardwalks lead up and down the ridges, keeping the 
+    crowds safe while offering panoramic views of the geological spectacle.</p>
+    </div>
+
+    
+    
+    <div class="image-source" style="display: none;">
+        <figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Rainbow Qicai Danxia Geopark-014.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-014.jpg" alt="s-Rainbow Qicai Danxia Geopark-014.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+<figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Rainbow Qicai Danxia Geopark-022.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-022.jpg" alt="s-Rainbow Qicai Danxia Geopark-022.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+<figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Rainbow Qicai Danxia Geopark-023.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-023.jpg" alt="s-Rainbow Qicai Danxia Geopark-023.jpg">
+            </a>
+            <figcaption>Whose face is that?!</figcaption>
+        </figure>
+<figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Rainbow Qicai Danxia Geopark-033.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-033.jpg" alt="s-Rainbow Qicai Danxia Geopark-033.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+    </div>
+
+<div class="justified-gallery"></div>
+    
+    <p>And yes, it is unabashedly touristy. We even spotted visitors holding up magazine pages to match their camera frames 
+        precisely to the iconic postcard angles—much to the annoyance of the long queue waiting behind them.</p>
+
+        <div class="image-source" style="display: none;">
+        <figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Rainbow Qicai Danxia Geopark-050.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-050.jpg" alt="s-Rainbow Qicai Danxia Geopark-050.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+        <figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Rainbow Qicai Danxia Geopark-055.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-055.jpg" alt="s-Rainbow Qicai Danxia Geopark-055.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+        <figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Rainbow Qicai Danxia Geopark-062.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-062.jpg" alt="s-Rainbow Qicai Danxia Geopark-062.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+        <figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Rainbow Qicai Danxia Geopark-077.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-077.jpg" alt="s-Rainbow Qicai Danxia Geopark-077.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+        <figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Rainbow Qicai Danxia Geopark-079.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-079.jpg" alt="s-Rainbow Qicai Danxia Geopark-079.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+        <figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Rainbow Qicai Danxia Geopark-080.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Danxia Geopark-080.jpg" alt="s-Rainbow Qicai Danxia Geopark-080.jpg">
+            </a>
+            <figcaption></figcaption>
+        </figure>
+        <figure>
+            <a href="https://media.oz-wanderer.com/Zhangye/Rainbow%20Qicai%20Danxia%20Geopark-108.JPG" class="photo-item" data-caption="">
+                <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow%20Qicai%20Danxia%20Geopark-108.jpg" alt="s-Rainbow Qicai Danxia Geopark-108.jpg">
+            </a>
+            <figcaption style="font-size: 0.85em; color: #666; margin-top: 8px; font-style: italic;"></figcaption>
+        </figure>
+
+    </div>
+<div class="justified-gallery"></div>
+
+<p>The view, however, is genuinely mind-boggling. The sedimentary rock features layer after layer of vivid colors, each band representing tens (or hundreds)
+     of thousands of years of mineral deposits laid down in an ancient inland lake basin. The distinct colors are essentially a geological barcode, reflecting
+      the prevailing climate and soil chemistry of each era. Landscapes like this are rare on Earth; I've been fortunate enough to see similar multi-colored
+       terrains at Landmannalaugar in the Icelandic Highlands and the Painted Desert in South Australia, but Zhangye holds its own. Have a look at a video 
+       here </p>
+
+       <figure style="text-align: center;">
+        <a href="https://media.oz-wanderer.com/Zhangye/Rainbow Qicai Mountains.mp4">
+            <img src="https://media.oz-wanderer.com/Zhangye/s-Rainbow Qicai Mountains.jpg" alt="s-Rainbow Qicai Mountains.jpg" style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+        </a>
+        <figcaption style="font-size: 0.85em; color: #666; margin-top: 8px; font-style: italic;"></figcaption>
+    </figure>
+
+<p>While Zhangye has plenty of ancient Silk Road and Buddhist relics in town, after a long afternoon of climbing boardwalks and dodging tripods, we decided 
+    to call it a day. We needed our rest for an early train the next morning—the roaring Yellow River was calling.</p>
+
+
+ </article>
+<!---- **** Drop Blog contents above here **** -->
+<!----  *****************  DO NOT CHANGE ANYTHIN BELOW FROM HERE ************************ -->
+<!----  *****************  DO NOT CHANGE ANYTHIN BELOW FROM HERE ************************ -->
+    
+    <!-- MODAL POPUP MARKUP WITH CAPTION SUPPORT -->
+    <div id="mediaModal" class="modal-overlay">
+        <div class="modal-content" id="modalContainer">
+            <button class="modal-close" id="modalClose">&times;</button>
+        </div>
+        <div id="modalCaption"></div>
+    </div>
+
+    <!-- JAVASCRIPT FOR GALLERY BUILDER & UNIVERSAL MODAL VIEWER WITH CAPTIONS -->
+    <script>
+        
+        function buildAllGalleries() {
+            // Find every gallery pair on the page
+            const galleryGroups = document.querySelectorAll('.image-source');
+            
+            galleryGroups.forEach((sourceContainer) => {
+                const targetContainer = sourceContainer.nextElementSibling;
+                if (!targetContainer || !targetContainer.classList.contains('justified-gallery')) return;
+                
+                targetContainer.innerHTML = '';
+                
+                const figureItems = Array.from(sourceContainer.querySelectorAll('figure'));
+                const containerWidth = targetContainer.clientWidth || 1160;
+                const targetRowHeight = 220; 
+                const spacing = 8;
+                const maxHeightLimit = targetRowHeight * 1.10;
+
+                let currentRow = [];
+                let currentRowWidth = 0;
+
+                figureItems.forEach((figItem, index) => {
+                    const link = figItem.querySelector('a');
+                    const img = link.querySelector('img');
+                    
+                    const figcaption = figItem.querySelector('figcaption');
+                    const captionText = link.getAttribute('data-caption') || (figcaption ? figcaption.textContent : '');
+
+                    const tempImg = new Image();
+                    tempImg.src = img.src;
+                    
+                    const aspectRatio = (tempImg.naturalWidth && tempImg.naturalHeight) ? 
+                        (tempImg.naturalWidth / tempImg.naturalHeight) : 1.5;
+
+                    const itemWidth = targetRowHeight * aspectRatio;
+
+                    currentRow.push({ element: link, caption: captionText, ratio: aspectRatio, width: itemWidth });
+                    currentRowWidth += itemWidth;
+
+                    const totalSpacing = (currentRow.length - 1) * spacing;
+                    if ((currentRowWidth + totalSpacing) >= containerWidth || index === figureItems.length - 1) {
+                        
+                        const availableWidth = containerWidth - totalSpacing;
+                        let rowHeight = availableWidth / currentRow.reduce((sum, ci) => sum + ci.ratio, 0);
+
+                        if (index === figureItems.length - 1 && rowHeight > maxHeightLimit) {
+                            rowHeight = targetRowHeight;
+                        }
+
+                        const rowDiv = document.createElement('div');
+                        rowDiv.className = 'photo-row';
+                        rowDiv.style.height = `${rowHeight}px`;
+
+                        currentRow.forEach(ci => {
+                            const clone = ci.element.cloneNode(true);
+                            clone.style.width = `${rowHeight * ci.ratio}px`;
+                            clone.style.height = `${rowHeight}px`;
+
+                            clone.addEventListener('click', (e) => {
+                                e.preventDefault();
+                                const targetUrl = clone.getAttribute('href');
+                                const currentCaption = clone.getAttribute('data-caption') || ci.caption;
+                                openModal(targetUrl, currentCaption);
+                            });
+
+                            rowDiv.appendChild(clone);
+                        });
+
+                        targetContainer.appendChild(rowDiv);
+
+                        currentRow = [];
+                        currentRowWidth = 0;
+                    }
+                });
+            });
+        }
+
+        const modal = document.getElementById('mediaModal');
+        const modalContainer = document.getElementById('modalContainer');
+        const modalClose = document.getElementById('modalClose');
+        const modalCaption = document.getElementById('modalCaption');
+
+        function openModal(url, captionText) {
+            const existingMedia = modalContainer.querySelector('img, video');
+            if (existingMedia) existingMedia.remove();
+
+            if (url.toLowerCase().endsWith('.mp4')) {
+                const video = document.createElement('video');
+                video.src = url;
+                video.controls = true;
+                video.autoplay = true;
+                modalContainer.appendChild(video);
+            } else {
+                const img = document.createElement('img');
+                img.src = url;
+                modalContainer.appendChild(img);
+            }
+
+            if (captionText && captionText.trim() !== '') {
+                modalCaption.textContent = captionText;
+                modalCaption.style.display = 'block';
+            } else {
+                modalCaption.textContent = '';
+                modalCaption.style.display = 'none';
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            const media = modalContainer.querySelector('img, video');
+            if (media) {
+                if (media.tagName === 'VIDEO') media.pause();
+                media.remove();
+            }
+            modalCaption.style.display = 'none';
+            modalCaption.textContent = '';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            buildAllGalleries();
+
+            const allLinks = document.querySelectorAll('article a');
+            allLinks.forEach(link => {
+                const href = link.getAttribute('href') || '';
+                const lower = href.toLowerCase();
+                const isMediaFile = lower.endsWith('.jpg') || lower.endsWith('.jpeg') || lower.endsWith('.png') || lower.endsWith('.mp4');
+                const hasImgChild = link.querySelector('img') !== null;
+
+                if (isMediaFile || hasImgChild) {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const figure = link.closest('figure');
+                        const figcaption = figure ? figure.querySelector('figcaption') : null;
+                        const captionText = link.getAttribute('data-caption') || (figcaption ? figcaption.textContent : '');
+                        openModal(href, captionText);
+                    });
+                }
+            });
+        });
+        window.addEventListener('resize', buildAllGalleries);
+    </script>
+</body>
+</html>

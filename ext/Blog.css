@@ -1,0 +1,409 @@
+        /* Base Responsive Styles  version 261023*/
+        * { box-sizing: border-box; }
+        body { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            width: 90vw;       /* Takes up 90% of the screen width dynamically */
+            max-width: 1100px; /* Stops expanding once it hits 1100px */ 
+            margin: 0 auto; 
+            padding: 20px;
+            background-color: #ffffff;
+        }
+        h1, h2, h3 { color: #222; margin-top: 1.5em; }
+        h1, h2 { border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        p { margin-bottom: 1.2em;
+         }
+        a { color: #4A90E2; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        p a {   /* only apply to links within a text paragraph */
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        
+        /* Media & Figures */
+        img { max-width: 100%; height: auto; border-radius: 4px; display: block; margin: 0 auto; }
+        figure { margin: 20px 0; text-align: center; }
+        figcaption { font-size: 0.85em; color: #666; margin-top: 8px; font-style: italic; }
+        
+        /* Layout Utilities */
+        .float-right { float: right; width: 40%; margin: 0 0 15px 20px; text-align: center;}
+        .float-left { float: left; width: 40%; margin: 0 20px 15px 0; text-align: center;}
+        .clear { clear: both; }
+
+        /* Container for the icon navigation */
+        .icon-nav {
+            position: sticky; /*stick to the top*/
+            top: 0;
+            z-index: 1000;
+            background-color: #e8f5e9;
+            padding: 10px 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);  /* Optional: A subtle shadow so it pops against scrolling text */
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          margin-bottom: 20px;
+        }
+
+        .icon-nav a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background-color: #f4f4f4;
+          color: #333;
+          text-decoration: none;
+          transition: background-color 0.2s ease, color 0.2s ease;
+            
+        }
+
+        /* Special style for nav links that include text alongside the icon */
+        .icon-nav a.with-text {
+            width: auto;                  /* Removes the forced 40px square width */
+            height: auto;                 /* Allows natural height */
+            border-radius: 20px;          /* Turns it into a smooth pill shape */
+            padding: 8px 16px;            /* Adds comfortable breathing room inside */
+            gap: 8px;                     /* Creates clean space between the SVG icon and the text */
+        }
+
+        .nav-version {
+            font-size: 75%;        /* Cuts the font size 3/4 */
+            color: #666;           /* Subtle muted color */
+        }
+
+        .icon-nav .about-icon {
+            margin-left: auto; /* Pushes this icon and everything after it to the right */
+        }
+
+        /* Slight hover effect for the icons */
+        .icon-nav a:hover {
+            background-color: #55be5a; /* Darker green on hover */
+        }
+
+        /* Centers whichever flag is currently visible */
+        .icon-nav .nav-flag {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Forces the image to render at the exact height of your SVG icons */
+        .icon-nav .image-flag {
+            height: 20px;
+            width: auto;
+            border-radius: 2px;
+        }
+
+        /* Styles the emoji if it is forced to display */
+        .icon-nav .text-flag {
+            font-size: 24px;
+            cursor: default;
+            user-select: none;
+        }
+
+       /* Custom YouTube Thumbnail Play Button Overlay */
+        .youtube-thumbnail-container {
+            position: relative;
+            width: 100%;
+            max-width: auto; /* Adjust as needed */
+            height: auto;
+            margin: 20px auto;
+            text-align: center;
+        }
+        .youtube-thumbnail-container img {
+            height: auto;
+            max-height: 250px;
+            max-width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: 6px; 
+        }
+    
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 68px;
+            height: 48px;
+            background-color: rgba(23, 23, 23, 0.8);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+        a:hover .play-button-overlay {
+            background-color: #ff0000; /* Turns YouTube red on hover */
+        }
+        .play-button-overlay svg {
+            fill: #ffffff;
+            width: 24px;
+            height: 24px;
+        }
+
+        .youtube-link {  /* this is only a place market, it is used by javascript */
+            text-decoration: none;
+            display: block;
+            position: relative;
+        }
+
+        .video-caption {  /* YouTube thumbnail caption */
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 8px;
+            margin-bottom: 0;
+            font-style: italic;
+        }
+
+        /* Hero section handling the background image and centering */
+        .hero-title {
+            /* Replace with your image URL */
+            background-image: url('Big Title Image here'); /* @01-- URL for Title Background -- */
+            
+            /* Cover the entire container without distorting proportions */
+            background-size: cover; 
+            
+            /* Center the image within the element */
+            background-position: center;
+            
+            /* Prevent the image from repeating */
+            background-repeat: no-repeat;
+            
+            /* Full viewport height and width */
+            width: 100%;
+            /* 2. HEIGHT GAP CONTROL: Change from 100vh down to auto plus padding (e.g., min-height: 350px) 
+               This removes the massive empty screen gaps above and below your text. */
+            min-height: 350px; 
+            padding: 40px 20px; 
+
+            /* Use Flexbox to dead-center the content */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            /* Optional: Add a dark overlay gradient so white text stands out clearly */
+            position: relative;
+        }
+
+        /* Optional dark overlay layer */
+        .hero-title::after {      /* an overcast layer ontop of the image block for effect*/
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.3); /* 40% dark tint */
+            z-index: 1;                               /* on top */
+        }
+
+        /* Styling for the centered text container */
+        .hero-content {
+            position: relative;
+            z-index: 2; /* Ensures text sits above the dark overlay */
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .hero-content h1 {
+            color: #ffffff; /* Explicitly forces Big Title to pure white */
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content p {
+            color: YELLOW; /* Explicitly forces P texts  to pure yellow */
+            font-size: 2rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            /* Add this parameter to control the gap */
+            margin: 0px; /* Try changing this from 8px to 0 if you want them tightly packed */
+        }
+
+        /* Justified Gallery Rows */
+        .photo-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            width: 100%;
+            justify-content: center; 
+        }
+
+        .photo-row a {
+            display: block;
+            position: relative; /* <-- ADDED: Anchors the play button overlay correctly */
+            overflow: hidden;
+            border-radius: 4px;
+            background-color: #eee;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .photo-row img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.2s ease;
+        }
+
+        .photo-row img:hover {
+            transform: scale(1.02);
+        }
+
+
+        /* the play button turns red on hover in the gallery */
+        .photo-row a:hover .play-button-overlay {
+            background-color: #ff0000;
+        }
+
+        /* Uniform height image class for side-by-side layouts */
+        /* this guaramtees the side by side images are equal height, but could be cropped sideways*/
+        .uniform-img {
+            height: 250px;
+            width: auto;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* this let the images preserves aspective ratio when shrinking to fit*/
+        .uniform-img2 {
+            height: 250px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* --- MODAL POPUP STYLING --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 40px;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content img, 
+        .modal-content video {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 6px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            display: block;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #fff;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 1001;
+        }
+
+        .modal-close:hover {
+            color: #ccc;
+        }
+
+        #modalCaption {
+            color: #fff;
+            margin-top: 15px;
+            font-style: italic;
+            font-size: 1.5em;  /* font size of caption */
+            text-align: center;
+            display: none;
+            max-width: 75vw;
+        }
+
+        /* The Sticky bottom Container */
+        .bottom-action-bar {
+            position: sticky;
+            bottom: 0;                /* Glues it to the bottom of the screen */
+            background-color: #e8f5e9; /* Matches top nav background */
+            padding: 10px 20px;
+            display: flex;
+            justify-content: center;   /* Centers the buttons */
+            gap: 15px;                 /* Space between Like and Comment */
+            border-top: 1px solid #ddd;
+            z-index: 90;               /* Keeps it above your text, but below your image modal */
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05); /* Adds a subtle drop shadow above the bar */
+        }
+
+        /* The Buttons */
+        .bottom-action-bar .action-btn {
+            display: flex;  /* flex to reactivate buttons when needed */
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 20px;       /* Gives them a nice pill shape */
+            padding: 6px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        /* Hover Effect (Matches your top nav) */
+        .bottom-action-bar .action-btn:hover {
+            background-color: #c8e6c9; /* Soft green */
+            color: #033a05;            /* Dark green */
+            border-color: #c8e6c9;
+        }
+
+        /* An extra class to use via JavaScript when someone clicks "Like" */
+        .bottom-action-bar .action-btn.liked .heart-icon {
+            fill: #d32f2f;   /* Fills the heart with solid red */
+            stroke: #d32f2f;
+        }
+
+    /* Mobile Breakpoint */
+    @media screen and (max-width: 600px) {
+        .side-by-side {
+            flex-direction: column;
+        }
+        .icon-nav {
+        padding: 10px; /* Reduce the left/right padding */
+        gap: 10px;     /* Bring the icons slightly closer together */
+        }
+
+    /* Hide the words "Photo Album" but keep the icon */
+        .icon-nav a.with-text span {
+        display: none; 
+        }
+
+    /* Make the version number slightly smaller */
+        .icon-nav .nav-version {
+        font-size: 0.8em;
+        }

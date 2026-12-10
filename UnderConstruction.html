@@ -60,6 +60,7 @@
       color: #777;
       padding: 20%;
     }
+
     button {
       padding: 10px 20px;
       font-size: 16px;
@@ -78,24 +79,33 @@
 <body>
   <div class="container">
     <div class="icon">🚧</div>
-    <h1>This Expediton is</h1>
+    <h1>This Expedition is</h1>
     <h2>Under Construction</h2>
-    <p>We're working hard to improve/build this site.</p> 
-      <p> Please check back later!</p>
+    <p>We're working hard to improve/build this site.</p>
+    <p>Please check back later!</p>
+
     <div class="progress-bar">
       <div class="progress"></div>
-
-      <p text-align="center">Click the button below to return to the previous page.</p>
-    <button onclick="goBack()">Return</button>
-    <script>
-      function goBack() {
-        window.history.back();
-      }
-    </script>
     </div>
 
-    
+    <p style="text-align: center;">Click the button below to return to the previous page.</p>
+    <button type="button" onclick="goBack()">Return</button>
+
     <footer>&copy; 2025 Oz-Wanderer.com All rights reserved.</footer>
   </div>
+
+  <script>
+    function goBack() {
+      try {
+        if (window.parent && window.parent !== window && window.parent.document.getElementById('BigMap')) {
+          window.parent.location.reload();
+          return;
+        }
+      } catch (e) {
+        // Cross-origin fallback if hosted on a different subdomain
+      }
+      window.history.back();
+    }
+  </script>
 </body>
 </html>

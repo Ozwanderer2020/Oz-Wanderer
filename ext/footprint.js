@@ -1,3 +1,5 @@
+// 20261210b: allow clicking SVG paths directly to trigger their link, plus optional data-nopopup="true"
+    // 20261210: re-bind SVG hover listeners when BigMap reloads after history.back() / pageshow, and hide popups on loadInBigMap
     const rightPane = document.getElementById("Right-Pane");
     if (rightPane) {
         fetch("/ext/RightPane.html")
@@ -15,39 +17,56 @@
     }
 
  
- function loadNewPage(url) {
-                window.top.location.href=url;
+    function loadNewPage(url) {
+        window.top.location.href = url;
+    }
+
+    // Load an URL into the Object Frame BigMap
+    function loadInBigMap(url) {
+        document.querySelectorAll(".maplink-box").forEach(box => {
+            box.style.display = "none";
+            if (box._popupState) {
+                clearTimeout(box._popupState.hideTimer);
+                box._popupState.locked = false;
             }
-
-            // Load an URL into the Object Frame BigMap
-
-            function loadInBigMap(url) {
-                  document.getElementById('BigMap').data = url;
-                  }
+        });
+        const bigMap = document.getElementById("BigMap");
+        if (bigMap) {
+            bigMap.data = url;
+        }
+    }
         
     // Check if the map has been loaded into Object "BigMap"
     // Once loaded, look for all elements with the class "hover-effect"
     // For each of the returned elements, get their data-path-id attribute
     // Match the data-path-id with the links block for that path and 
     // listen if the mouse is interacting with it in either one of the following
-    // mouseover, mousemove, mouseout, mouseenter, mouseleave
-    // and popup the links block when mouse in over the path
-    // links block contain links related to that path.
-    // If nothing happens, keep listening one path at a cycling of the loop
+    // mouseover, mousemove, mouseout, mouseenter, mouseleave, click
     // 20261204: updated so not necessary to use all datapath-id specified in SVG file
 
     (function () {
         const svgObject = document.getElementById("BigMap");
-        let initialized = false;
+        let boundSvgDoc = null;
 
         function initMapLinks() {
-            if (initialized || !svgObject) return;
+            if (!svgObject) return;
             const svgDoc = svgObject.contentDocument;
-            if (!svgDoc) return;
+            if (!svgDoc) {
+                boundSvgDoc = null;
+                return;
+            }
+
+            // Skip if this exact SVG document instance is already bound
+            if (svgDoc === boundSvgDoc) return;
 
             const paths = svgDoc.querySelectorAll(".hover-effect");
-            if (!paths.length) return;
-            initialized = true;
+            if (!paths.length) {
+                // Non-map page loaded in BigMap (e.g., UnderConstruction.html or blog page)
+                boundSvgDoc = null;
+                return;
+            }
+
+            boundSvgDoc = svgDoc;
 
             paths.forEach(path => {
                 const linkId = path.getAttribute("data-path-id");
@@ -56,8 +75,27 @@
                 const links = document.getElementById(linkId);
                 if (!links) return;
 
-                let popupLocked = false;
-                let hideTimer = null;
+                if (!links._popupState) {
+                    links._popupState = { locked: false, hideTimer: null };
+                }
+                const state = links._popupState;
+                clearTimeout(state.hideTimer);
+                state.locked = false;
+                links.style.display = "none";
+
+                const primaryAnchor = links.querySelector("a");
+                const skipPopup = links.classList.contains("no-popup") || links.dataset.nopopup === "true";
+
+                if (primaryAnchor) {
+                    path.style.cursor = "pointer";
+                    path.addEventListener("click", (event) => {
+                        event.preventDefault();
+                        clearTimeout(state.hideTimer);
+                        state.locked = false;
+                        links.style.display = "none";
+                        primaryAnchor.click();
+                    });
+                }
 
                 function positionPopup(event) {
                     const container = document.getElementById("Middle");
@@ -74,39 +112,43 @@
                 }
 
                 path.addEventListener("mouseover", (event) => {
-                    clearTimeout(hideTimer);
-                    if (!popupLocked) {
+                    clearTimeout(state.hideTimer);
+                    if (!skipPopup && !state.locked) {
                         positionPopup(event);
-                        popupLocked = true;
+                        state.locked = true;
                     }
                 });
 
                 path.addEventListener("mousemove", (event) => {
-                    if (!popupLocked) {
+                    if (!skipPopup && !state.locked) {
                         positionPopup(event);
-                        popupLocked = true;
+                        state.locked = true;
                     }
                 });
 
                 path.addEventListener("mouseout", () => {
-                    hideTimer = setTimeout(() => {
+                    state.hideTimer = setTimeout(() => {
                         if (!links.matches(":hover")) {
                             links.style.display = "none";
-                            popupLocked = false;
+                            state.locked = false;
                         }
                     }, 150);
                 });
 
-                links.addEventListener("mouseenter", () => {
-                    clearTimeout(hideTimer);
-                    links.style.display = "block";
-                    popupLocked = true;
-                });
+                if (!links.dataset.popupBound) {
+                    links.dataset.popupBound = "1";
 
-                links.addEventListener("mouseleave", () => {
-                    popupLocked = false;
-                    links.style.display = "none";
-                });
+                    links.addEventListener("mouseenter", () => {
+                        clearTimeout(state.hideTimer);
+                        links.style.display = "block";
+                        state.locked = true;
+                    });
+
+                    links.addEventListener("mouseleave", () => {
+                        state.locked = false;
+                        links.style.display = "none";
+                    });
+                }
             });
         }
 
@@ -117,4 +159,8 @@
         if (svgObject) {
             svgObject.addEventListener("load", initMapLinks);
         }
+        window.addEventListener("pageshow", () => {
+            initMapLinks();
+            setTimeout(initMapLinks, 50);
+        });
     })();

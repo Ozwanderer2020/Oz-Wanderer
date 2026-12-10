@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Oz Wanderer Kyushu Footprints</title> <!-- #00 Browser tab title -->
+    <meta name="template" content="1205.1109">  <!-- template for all footprint pages-->
+    <meta name="version" content="A20261210.2122">
+
+    <!-- Page description for search engines -->
+    <meta name="description" content="Oz Wanderer, a globe-trotting adventurer since retirement in 2001, shares 
+    stories from his travels across the Arctic, Antarctic, and over 80 countries. Through photos, videos, 
+    and GPS logs, he documents his journeys by 4x4, camper, ship, foot, and air.">
+
+    <!-- Google tag (gtag.js) provides Google traffic analysis-->
+    <script src="/ext/gtag.js"></script> 
+
+    <!-- ================================================= -->
+    <!-- SOCIAL MEDIA SCRAPER & THUMBNAIL META TAGS        -->
+    <!-- ================================================= -->
+    <meta property="og:title" content="Oz Wanderer Kyushu Footprints">  <!-- #01 thumbnail title text same as #00-->
+    <meta property="og:description" content="A 11 Day Roadtrip through Kyushu"> <!-- #02 - thumbnail description -->
+    <meta property="og:image:width" content="500">
+    <meta property="og:image:height" content="300">
+    <meta property="og:image" content="https://oz-wanderer.com/Asia/East%20Asia/Japan/Footprint%20Kyushu%202026.jpg"> <!-- #03 Thumbnail image -->
+    <meta property="og:url" content="https://oz-wanderer.com/Asia/East%20Asia/Japan/Kyushu.html">  <!-- #4 URL for this page -->
+    <meta property="og:type" content="website">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Oz Wanderer Kyushu Footprints">  <!-- #05 thumbnail title, same as #01 -->
+    <meta name="twitter:description" content="A 11 Day Roadtrip through Kyushu"> <!-- #06 blog summary -->
+    <meta name="twitter:image" content="https://oz-wanderer.com/Asia/East%20Asia/Japan/Footprint%20Kyushu%202026.jpg"> <!-- #07 Thumbnail image, same as #03-->
+    <!-- ================================================= -->
+
+<link rel="stylesheet" href="/ext/footprint.css">
+<style>
+   /* local styles */
+</style>
+
+</head>
+<body>
+    <!-- Left Panel -->
+    <div class="sidepanes" id="Left-Pane"
+    style="position: absolute; top: 0px; left: 0px; background-color: rgb(109, 255, 80); width:14%; height: 100%;">
+        
+        <!-- Text Blocks with Link Lists ( left pane )-->
+
+        <div class="PrimeLink">
+            <button onClick='loadNewPage("/World.html")'>WORLD</button>
+        </div>
+        <div class="PrimeLink-container">
+            <div class="PrimeLink"><a href="../Asia.html">Asia HOME</a></div>
+            <div class="PrimeLink"><a href="../SE-Asia/SE-Asia.html">SE Asia HOME</a></div>
+            <div class="PrimeLink"><a href="../South Asia/South Asia.html">South Asia HOME</a></div>
+            <div class="PrimeLink"><a href="./East Asia.html">East Asia HOME</a></div>
+            <ul class="link-list">
+                <li class="link-item"><a href="../China/China.html">Mainland China</a></li>
+                <li class="link-item"><a href="../China/Hong Kong.html">Hong Kong</a></li>
+                <li class="link-item"><a href="./Japan.html">Japan</a></li>
+                <li class="link-item"><a href="../Korea/South Korea.html">South Korea</a></li>
+            </ul>
+        </div>
+        <p style="font-size: 0.6rem;"><br><br><br><br> Version: <span id="version" ></span> </p>
+        <p style="font-size: 0.8rem;">&copy; 2027 Oz-Wanderer.com All rights reserved.</p>
+    </div>
+
+     <!-- RIGHT panel ... to be loaded in by js script  -->
+
+    <div id="Right-Pane"></div>
+
+     
+    <div class="bigmapContainer" id="Middle" style="background: lightblue " >
+
+        <!-- Load the big map into the central work area -->
+        <Object id="BigMap" data="./Footprint Kyushu 2026.svg" type="image/svg+xml" title="Click an expedition to view"> </object>
+
+            <!-- Map Popup link list -->
+            <!-- Youtube and Google photo doesn't allow their links to be opeened in Object Frame-->
+            <div id="Okinawa" class="maplink-box" data-nopopup="true">
+                <a href="./Okinawa.html"></a>
+            </div>  
+            <div id="Kagoshima" class="maplink-box">
+                <p>Kagoshima Bay</p>
+                <a href="#" onclick="loadInBigMap('https://media.oz-wanderer.com/EastAsia/Japan/KagoshimaBay/KagoshimaBay.html'); return false;">Blog/Album/Video</a>
+            </div>
+            <div id="Sakurajima" class="maplink-box">
+                <p>Sakurajima ( Kagoshima Bay )</p>
+                <a href="#" onclick="loadInBigMap('https://media.oz-wanderer.com/EastAsia/Japan/KagoshimaBay/KagoshimaBay.html#Sakurajima'); return false;">Blog/Album/Video</a>
+            </div>
+            <div id="Ebino" class="maplink-box">
+                <p>Ebino & Takachiho Gorge </p>
+                <a href="#" onclick="loadInBigMap('https://media.oz-wanderer.com/EastAsia/Japan/EbinoTakachiho/EbinoTakachiho.html'); return false;">Blog/Album/Video</a>
+            </div>
+            <div id="Takachiho" class="maplink-box">
+                <p>Ebino & Takachiho Gorge</p>
+                <a href="#" onclick="loadInBigMap('https://media.oz-wanderer.com/EastAsia/Japan/EbinoTakachiho/EbinoTakachiho.html#Takachiho'); return false;">Blog/Album/Video</a>
+            </div>
+            <div id="MtAso" class="maplink-box">
+                <p>Mt Aso</p>
+                <a href="#" onclick="loadInBigMap('/UnderConstruction.html'); return false;">Sorry....Under Construction</a>
+            </div>
+            <div id="Kumamoto" class="maplink-box">
+                <p>Kumamoto</p>
+                <a href="#" onclick="loadInBigMap('/UnderConstruction.html'); return false;">Sorry....Under Construction</a>
+            </div>
+            <div id="Karatsu" class="maplink-box">
+                <p>Karatsu & Fukuoka</p>
+                <a href="#" onclick="loadInBigMap('/UnderConstruction.html'); return false;">Sorry....Under Construction</a>
+            </div>
+            <div id="Yanagawa" class="maplink-box">
+                <p>Yanagawa - Nagasaki</p>
+                <a href="#" onclick="loadInBigMap('/UnderConstruction.html'); return false;">Sorry....Under Construction</a>
+            </div>       
+            <div id="Nagasaki" class="maplink-box">
+                <p>Nagasaki & Peace Park</p>
+                <a href="#" onclick="loadInBigMap('/UnderConstruction.html'); return false;">Sorry....Under Construction</a>
+            </div>       
+            <div id="Fukuoka" class="maplink-box">
+                <p>Love Hotel & Fukuoka Break</p>
+                <a href="#" onclick="loadInBigMap('/UnderConstruction.html'); return false;">Sorry....Under Construction</a>
+            </div>
+            <div id="SouthernHonshu" class="maplink-box" data-nopopup="true">
+                <a href="./Southern Honshu.html"></a>
+            </div>
+            <div id="Japan" class="maplink-box" data-nopopup="true">
+                <a href="./Japan.html"></a>
+            </div>
+    </div>
+    
+    <div class="portrait-message">
+        <p style="text-align: center;"> Your screen is too narrow for the best viewing experience. </p>
+        <p style="text-align: center;"> Please rotate your device or use a larger screen.</p>
+    </div>
+
+<script src="/ext/footprint.js"></script>
+
+</body>
+
+</html>

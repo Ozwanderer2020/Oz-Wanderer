@@ -1,3 +1,4 @@
+// 20261221: on mobile devices: blogs will breakout and expand to full screen.
 // 20261210b: allow clicking SVG paths directly to trigger their link, plus optional data-nopopup="true"
     // 20261210: re-bind SVG hover listeners when BigMap reloads after history.back() / pageshow, and hide popups on loadInBigMap
     const rightPane = document.getElementById("Right-Pane");
@@ -23,6 +24,10 @@
 
     // Load an URL into the Object Frame BigMap
     function loadInBigMap(url) {
+        if (window.matchMedia && window.matchMedia('(max-width: 600px)').matches) {
+        window.location.href = url;
+        return;
+    }
         document.querySelectorAll(".maplink-box").forEach(box => {
             box.style.display = "none";
             if (box._popupState) {

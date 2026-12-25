@@ -135,7 +135,7 @@
      <rect
    class="hover-effect"
    data-path-id="MtAso"
-   style="opacity:0.105;fill:#2edf14;fill-opacity:0.1;stroke:#000000;stroke-width:1.2;stroke-dasharray:none"
+   style="fill:#88b882;fill-opacity:0.5;stroke:#000000;stroke-width:1"
    id="rect1-1-2-2"
    width="105.7525"
    height="41.02446"
@@ -228,6 +228,6 @@
    text-anchor="middle"
    fill="black"
    id="txtCopyright">
-            © 2027 Oz-Wanderer.com | All Rights Reserved | Ver. 20261210
+            © 2027 Oz-Wanderer.com | All Rights Reserved | Ver. 20261225
     </text>
     </svg>
